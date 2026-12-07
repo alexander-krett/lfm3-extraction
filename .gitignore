@@ -1,0 +1,17 @@
+# Model weights, archives, and quantized artifacts
+LFM3-1.7B-extraction-merged/
+*.tar
+*.gguf
+gguf/
+
+# Downloaded converter / third-party tools
+tools/
+
+# Python / uv environments & caches
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# macOS
+.DS_Store

@@ -1,0 +1,83 @@
+---
+library_name: gguf
+base_model: akrett/LFM3-1.7B-extraction
+base_model_relation: quantized
+datasets:
+- LiquidAI/structured-extraction
+license: other
+license_name: lfm1.0
+license_link: https://huggingface.co/LiquidAI/LFM3-1.7B/blob/main/LICENSE
+pipeline_tag: text-generation
+tags:
+- gguf
+- lfm3
+- structured-extraction
+- json
+- llama.cpp
+- edge
+- arduino-uno-q
+language:
+- en
+- ar
+- zh
+- fr
+- de
+- it
+- ja
+- ko
+- pt
+- es
+- vi
+- th
+- id
+- hi
+- ru
+- pl
+---
+
+# LFM3-1.7B-extraction-GGUF (`v1.0`)
+
+GGUF conversions of [`akrett/LFM3-1.7B-extraction`](https://huggingface.co/akrett/LFM3-1.7B-extraction) (a 1-epoch LoRA SFT fine-tune of [`LiquidAI/LFM3-1.7B`](https://huggingface.co/LiquidAI/LFM3-1.7B) on [`LiquidAI/structured-extraction`](https://huggingface.co/datasets/LiquidAI/structured-extraction)), ready for `llama.cpp`, Apple Silicon Metal, and ARM64 edge Linux boards such as the **4 GB Arduino UNO Q**.
+
+- **Version `v1.0`**: 1-epoch baseline release (`revision="v1.0"`). Future longer-epoch runs will update `main` and add new release tags (`v2.0`, etc.).
+- **Compatibility**: Requires `llama.cpp` >= v0.8.0 (build `b11940`+) with native `lfm3` support.
+
+## Available Quantizations & Benchmarks
+
+Benchmarked with `llama.cpp` (`build b1b70d90 / 12359`) on an **Apple M2 Pro (16 GB unified memory, Metal)** and evaluated on 20 unseen document types (`LiquidAI/structured-extraction`, `test_unseen`, `seed=42`, `ctx=4096`, `temperature=0.0`, `repeat_penalty=1.1`):
+
+| File | Size | Server RSS (`ctx=4096`) | `pp512` (t/s) | `tg128` (t/s) | Valid JSON | Field Acc | Exact Match |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| `LFM3-1.7B-extraction-f16.gguf` | 3.47 GB (`3.22 GiB`) | 3,798 MB | 1,770.9 | 43.3 | 100.0% | 99.6% | 95.0% |
+| `LFM3-1.7B-extraction-Q8_0.gguf` | 1.85 GB (`1.71 GiB`) | 2,151 MB | 1,444.8 | 76.2 | 100.0% | 100.0% | 100.0% |
+| `LFM3-1.7B-extraction-Q4_K_M.gguf` | 1.10 GB (`1.02 GiB`) | 1,553 MB | 1,362.5 | 111.4 | 100.0% | 100.0% | 100.0% |
+
+> **Recommended for 4 GB Arduino UNO Q**: `LFM3-1.7B-extraction-Q4_K_M.gguf` (~1.55 GB RSS at `ctx=4096`, ~2.4 GB left for Debian OS and application code, with zero observed accuracy drop on the 20-sample `test_unseen` set).
+
+## Usage (`llama.cpp`)
+
+> [!IMPORTANT]
+> The bundled chat template defaults `enable_thinking` to `true`, whereas this model was fine-tuned in non-reasoning mode (`enable_thinking=False`). Always pass `--reasoning off --no-reasoning-preserve` so the model outputs JSON directly instead of `<think>` blocks.
+
+### Quick CLI Test
+
+```bash
+llama-cli -hf akrett/LFM3-1.7B-extraction-GGUF:Q4_K_M \
+  --reasoning off \
+  --temp 0 \
+  --repeat-penalty 1.1
+```
+
+### Local / Edge Server with JSON-Schema Constrained Decoding
+
+```bash
+llama-server -hf akrett/LFM3-1.7B-extraction-GGUF:Q4_K_M \
+  --ctx-size 4096 \
+  --parallel 1 \
+  --jinja \
+  --reasoning off \
+  --no-reasoning-preserve \
+  --port 8080
+```
+
+Send requests to `http://127.0.0.1:8080/v1/chat/completions` with `response_format: {"type": "json_schema", "json_schema": {"name": "extraction", "strict": true, "schema": <your_schema>}}` to guarantee valid schema-conforming JSON.
