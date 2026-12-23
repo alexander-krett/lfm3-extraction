@@ -7,6 +7,20 @@ Fine-tuning, GGUF conversion, quantization, and edge-deployment verification for
 - **Merged SafeTensors**: [`akrett/LFM3-1.7B-extraction`](https://huggingface.co/akrett/LFM3-1.7B-extraction)
 - **GGUF Quantizations**: [`akrett/LFM3-1.7B-extraction-GGUF`](https://huggingface.co/akrett/LFM3-1.7B-extraction-GGUF)
 
+## Slurm recovery and evaluation
+
+The ROCm pipeline stages code under a unique project directory and records job IDs and dependencies in `pipeline.json`. Each job writes to `/srv/slurm/outputs/<job_id>/`. Check progress with `squeue -u "$USER"` and count the synced JSONL records. The wrapper copies the complete Slurm log at exit.
+
+The production sequence runs the v1 baseline, training, conversion, quantization, v2 evaluation and paired comparison. To **launch a new recovery run** with staged HF predictions and a passing preflight configuration, use the dataset names on the controller.
+
+```bash
+HF_DATASET="<hf-recovery-dataset>" slurm/submit_pipeline.sh recover "<preflight-dataset>"
+```
+
+Keep approved v1 HF prediction files and their `manifest_hf.json` together in `resume_state/`. Preserve original files separately. Decoder version 2 requires fresh GGUF predictions when migrating from older versions. For compatible interrupted v2 runs, stage a new bundle using `--include gguf --extra-job-id <evaluation-job> --extra-include eval_v2` with the quantization job as the primary job. Resume with the same configuration and split selection. The evaluator retries transport failures and keeps completed model responses, including incorrect predictions.
+
+The comparison job checks exact split membership, uniqueness and transport status before producing `comparison_report/`. Review `release_gates.json` alongside `comparison.md` and `pareto.csv`. Pareto membership uses model size, median latency and normalized field accuracy separately for raw and schema-constrained inference. HF latency is amortized over each batch. Legacy HF timing is excluded from paired latency comparisons.
+
 ## Local Layout
 
 ```text
@@ -35,11 +49,11 @@ Fine-tuning, GGUF conversion, quantization, and edge-deployment verification for
    ```
 3. Run offline smoke tests and dataset verification via `llama-server`:
    ```bash
-   .venv/bin/python verify_extraction.py --smoke --dataset-n 20 --split test_unseen
+   .venv/bin/python verify_extraction.py --smoke --dataset-n 20 --splits test_unseen
    ```
-4. Publish to Hugging Face (`v1.0`):
+4. Preview the Hugging Face upload before manual publication.
    ```bash
-   .venv/bin/python push_to_hf.py --tag v1.0
+   .venv/bin/python push_to_hf.py --tag v2.0 --dry-run
    ```
 
 ## Edge Deployment Notes (4 GB Arduino UNO Q)

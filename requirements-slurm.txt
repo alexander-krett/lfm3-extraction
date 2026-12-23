@@ -1,0 +1,20 @@
+# Pinned Slurm training, GGUF conversion, and evaluation dependencies.
+# Installed inside /scratch/envs/lfm3 (--system-site-packages) on top of
+# /scratch/containers/rocm-pytorch.sif (which provides torch==2.15.0+rocm10.2.0).
+# Do NOT add torch/torchvision/triton here so container ROCm PyTorch stays intact.
+transformers==5.20.2
+trl==1.16.0
+peft==0.21.2
+accelerate==1.15.0
+datasets==5.1.0
+huggingface-hub==2.3.0
+tokenizers==0.23.3
+safetensors==0.8.0
+gguf==0.19.0
+sentencepiece==0.2.3
+protobuf>=4.25.0,<8.0.0
+jsonschema==4.23.0
+scipy==1.15.2
+requests==2.34.2
+tqdm==4.70.1
+cmake==3.31.6
