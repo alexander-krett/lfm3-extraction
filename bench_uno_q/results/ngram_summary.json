@@ -1,0 +1,393 @@
+{
+  "meta": {
+    "timestamp_utc": "2026-12-23T04:02:08Z",
+    "target_file": "LFM3-1.7B-QAD-Q4_0.gguf",
+    "server_bin": "/home/arduino/github/lfm3-bench/bin/llama-b13638-cpu/llama-server",
+    "ctx_size": 2048,
+    "threads": 4,
+    "prompt_ids": [
+      "prose",
+      "sub_1",
+      "sub_2"
+    ]
+  },
+  "results": [
+    {
+      "id": "base_cpu",
+      "spec_type": "none",
+      "extra_args": [],
+      "status": "ok",
+      "load_s": 7.13,
+      "peak_rss_mib": 1964.6,
+      "avg_decode_tps": 4.11,
+      "avg_prompt_tps": 14.13,
+      "total_draft_n": null,
+      "total_draft_n_accepted": null,
+      "overall_accept_pct": null,
+      "prompts": {
+        "prose": {
+          "wall_s": 31.953,
+          "content": "A stovetop pressure cooker traps steam and raises the internal pressure, forcing water into a super‑heated state that cooks at 110–120 °C (230–250 °F) much faster than ambient boiling; for dried beans or tough stew meat this rapid “flash” cooking collapses the food’s structure in minutes—beans become tender and meat becomes juicy—whereas an ordinary pot only reaches a rolling boil, requiring hours of gentle simmering. The sealed environment also eliminates most water loss, concentrating flavors and speeding up nutrient breakdown, so the same ingredients finish cooking dramatically quicker than in a conventional",
+          "finish_reason": "length",
+          "prompt_n": 55,
+          "prompt_ms": 3927.9,
+          "prompt_tps": 14.0,
+          "predicted_n": 128,
+          "predicted_ms": 28006.2,
+          "decode_tps": 4.53,
+          "draft_n": null,
+          "draft_n_accepted": null,
+          "draft_accept_pct": null,
+          "valid_json": null,
+          "speedup_vs_base": 1.0
+        },
+        "sub_1": {
+          "wall_s": 108.258,
+          "content": "{\n  \"service_name\": \"Daily Streak Plus (12-month)\",\n  \"customer_name\": \"Priya Nair\",\n  \"plan\": \"Daily Streak Plus (12-month)\",\n  \"renewal_date\": \"2026-06-06\",\n  \"renewal_price\": 86.40,\n  \"currency\": \"SGD\",\n  \"payment_card_last4\": \"4821\",\n  \"cancel_by_date\": \"2026-05-30\",\n  \"old_price\": 72.00,\n  \"new_price\": 86.40,\n  \"customer_name_renewal\": \"Priya Nair\",\n  \"plan_renewal\": \"Daily Streak Plus (12-month)\",\n  \"subscription_type\": \"Renewal reminder\"\n}",
+          "finish_reason": "stop",
+          "prompt_n": 963,
+          "prompt_ms": 67696.9,
+          "prompt_tps": 14.23,
+          "predicted_n": 162,
+          "predicted_ms": 40545.6,
+          "decode_tps": 3.97,
+          "draft_n": null,
+          "draft_n_accepted": null,
+          "draft_accept_pct": null,
+          "valid_json": true,
+          "speedup_vs_base": 1.0
+        },
+        "sub_2": {
+          "wall_s": 105.561,
+          "content": "{\n  \"service_name\": \"Breakdown Lane\",\n  \"customer_name\": \"Gloria Ostrowski\",\n  \"plan\": \"Print + Digital\",\n  \"renewal_date\": \"2025-12-08\",\n  \"renewal_price\": 6.99,\n  \"previous_price\": 5.99,\n  \"currency\": \"EUR\",\n  \"billing_cycle\": \"monthly\",\n  \"payment_card_last4\": \"4417\",\n  \"cancel_by_date\": \"2025-11-28\",\n  \"customer_name\": \"Gloria Ostrowski\",\n  \"plan\": \"Print + Digital\",\n  \"renewal_price\": 6.99,\n  \"previous_price\": 5.99,\n  \"currency\": \"EUR\",\n  \"billing_cycle\": \"monthly\",\n  \"payment_card_last4\": \"4417\",\n  \"cancel_by_date\": \"2025-11",
+          "finish_reason": "length",
+          "prompt_n": 788,
+          "prompt_ms": 55646.0,
+          "prompt_tps": 14.16,
+          "predicted_n": 192,
+          "predicted_ms": 49904.5,
+          "decode_tps": 3.83,
+          "draft_n": null,
+          "draft_n_accepted": null,
+          "draft_accept_pct": null,
+          "valid_json": false,
+          "speedup_vs_base": 1.0
+        }
+      },
+      "speedup_vs_base": 1.0,
+      "exact_match_base": {
+        "prose": true,
+        "sub_1": true,
+        "sub_2": true
+      }
+    },
+    {
+      "id": "ngram_simple_m4",
+      "spec_type": "ngram-simple",
+      "extra_args": [
+        "--spec-type",
+        "ngram-simple",
+        "--spec-ngram-simple-size-n",
+        "3",
+        "--spec-ngram-simple-size-m",
+        "4",
+        "--spec-draft-n-max",
+        "4"
+      ],
+      "status": "ok",
+      "load_s": 6.06,
+      "peak_rss_mib": 1986.6,
+      "avg_decode_tps": 3.35,
+      "avg_prompt_tps": 14.4,
+      "total_draft_n": 313,
+      "total_draft_n_accepted": 113,
+      "overall_accept_pct": 36.1,
+      "prompts": {
+        "prose": {
+          "wall_s": 31.332,
+          "content": "A stovetop pressure cooker traps steam and raises the internal pressure, forcing water into a super‑heated state that cooks at 110–120 °C (230–250 °F) much faster than ambient boiling; for dried beans or tough stew meat this rapid “flash” cooking collapses the food’s structure in minutes—beans become tender and meat becomes juicy—whereas an ordinary pot only reaches a rolling boil, requiring hours of gentle simmering. The sealed environment also eliminates most water loss, concentrating flavors and speeding up nutrient breakdown, so the same ingredients finish cooking dramatically quicker than in a conventional",
+          "finish_reason": "length",
+          "prompt_n": 55,
+          "prompt_ms": 3815.3,
+          "prompt_tps": 14.42,
+          "predicted_n": 128,
+          "predicted_ms": 27500.2,
+          "decode_tps": 4.62,
+          "draft_n": 12,
+          "draft_n_accepted": 7,
+          "draft_accept_pct": 58.33,
+          "valid_json": null,
+          "speedup_vs_base": 1.02
+        },
+        "sub_1": {
+          "wall_s": 127.302,
+          "content": "{\n  \"service_name\": \"Daily Streak Plus (12-month)\",\n  \"customer_name\": \"Priya Nair\",\n  \"plan\": \"Daily Streak Plus (12-month)\",\n  \"renewal_date\": \"2026-06-06\",\n  \"renewal_price\": 86.40,\n  \"currency\": \"SGD\",\n  \"payment_card_last4\": \"4821\",\n  \"cancel_by_date\": \"2026-05-30\",\n  \"old_price\": 72.00,\n  \"new_price\": 86.40,\n  \"customer_name_renewal\": \"Priya Nair\",\n  \"plan_renewal\": \"Daily Streak Plus (12-month)\",\n  \"subscription_type\": \"Renewal reminder\"\n}",
+          "finish_reason": "stop",
+          "prompt_n": 963,
+          "prompt_ms": 66226.0,
+          "prompt_tps": 14.54,
+          "predicted_n": 162,
+          "predicted_ms": 61060.0,
+          "decode_tps": 2.64,
+          "draft_n": 132,
+          "draft_n_accepted": 38,
+          "draft_accept_pct": 28.79,
+          "valid_json": true,
+          "speedup_vs_base": 0.66
+        },
+        "sub_2": {
+          "wall_s": 123.599,
+          "content": "{\n  \"service_name\": \"Breakdown Lane\",\n  \"customer_name\": \"Gloria Ostrowski\",\n  \"plan\": \"Print + Digital\",\n  \"renewal_date\": \"2025-12-08\",\n  \"renewal_price\": 6.99,\n  \"previous_price\": 5.99,\n  \"currency\": \"EUR\",\n  \"billing_cycle\": \"monthly\",\n  \"payment_card_last4\": \"4417\",\n  \"cancel_by_date\": \"2025-11-28\",\n  \"customer_name\": \"Gloria Ostrowski\",\n  \"plan\": \"Print + Digital\",\n  \"renewal_price\": 6.99,\n  \"previous_price\": 5.99,\n  \"currency\": \"EUR\",\n  \"billing_cycle\": \"monthly\",\n  \"payment_card_last4\": \"4417\",\n  \"cancel_by_date\": \"2025-11",
+          "finish_reason": "length",
+          "prompt_n": 788,
+          "prompt_ms": 55333.8,
+          "prompt_tps": 14.24,
+          "predicted_n": 192,
+          "predicted_ms": 68253.6,
+          "decode_tps": 2.8,
+          "draft_n": 169,
+          "draft_n_accepted": 68,
+          "draft_accept_pct": 40.24,
+          "valid_json": false,
+          "speedup_vs_base": 0.73
+        }
+      },
+      "speedup_vs_base": 0.82,
+      "exact_match_base": {
+        "prose": true,
+        "sub_1": true,
+        "sub_2": true
+      }
+    },
+    {
+      "id": "ngram_simple_m8",
+      "spec_type": "ngram-simple",
+      "extra_args": [
+        "--spec-type",
+        "ngram-simple",
+        "--spec-ngram-simple-size-n",
+        "3",
+        "--spec-ngram-simple-size-m",
+        "8",
+        "--spec-draft-n-max",
+        "8"
+      ],
+      "status": "ok",
+      "load_s": 6.05,
+      "peak_rss_mib": 1990.0,
+      "avg_decode_tps": 2.9,
+      "avg_prompt_tps": 14.45,
+      "total_draft_n": 544,
+      "total_draft_n_accepted": 124,
+      "overall_accept_pct": 22.79,
+      "prompts": {
+        "prose": {
+          "wall_s": 33.281,
+          "content": "A stovetop pressure cooker traps steam and raises the internal pressure, forcing water into a super‑heated state that cooks at 110–120 °C (230–250 °F) much faster than ambient boiling; for dried beans or tough stew meat this rapid “flash” cooking collapses the food’s structure in minutes—beans become tender and meat becomes juicy—whereas an ordinary pot only reaches a rolling boil, requiring hours of gentle simmering. The sealed environment also eliminates most water loss, concentrating flavors and speeding up nutrient breakdown, so the same ingredients finish cooking dramatically quicker than in a conventional",
+          "finish_reason": "length",
+          "prompt_n": 55,
+          "prompt_ms": 3802.8,
+          "prompt_tps": 14.46,
+          "predicted_n": 128,
+          "predicted_ms": 29462.2,
+          "decode_tps": 4.31,
+          "draft_n": 24,
+          "draft_n_accepted": 7,
+          "draft_accept_pct": 29.17,
+          "valid_json": null,
+          "speedup_vs_base": 0.95
+        },
+        "sub_1": {
+          "wall_s": 142.968,
+          "content": "{\n  \"service_name\": \"Daily Streak Plus (12-month)\",\n  \"customer_name\": \"Priya Nair\",\n  \"plan\": \"Daily Streak Plus (12-month)\",\n  \"renewal_date\": \"2026-06-06\",\n  \"renewal_price\": 86.40,\n  \"currency\": \"SGD\",\n  \"payment_card_last4\": \"4821\",\n  \"cancel_by_date\": \"2026-05-30\",\n  \"old_price\": 72.00,\n  \"new_price\": 86.40,\n  \"customer_name_renewal\": \"Priya Nair\",\n  \"plan_renewal\": \"Daily Streak Plus (12-month)\",\n  \"subscription_type\": \"Renewal reminder\"\n}",
+          "finish_reason": "stop",
+          "prompt_n": 963,
+          "prompt_ms": 65725.3,
+          "prompt_tps": 14.65,
+          "predicted_n": 162,
+          "predicted_ms": 77228.1,
+          "decode_tps": 2.08,
+          "draft_n": 248,
+          "draft_n_accepted": 39,
+          "draft_accept_pct": 15.73,
+          "valid_json": true,
+          "speedup_vs_base": 0.52
+        },
+        "sub_2": {
+          "wall_s": 137.537,
+          "content": "{\n  \"service_name\": \"Breakdown Lane\",\n  \"customer_name\": \"Gloria Ostrowski\",\n  \"plan\": \"Print + Digital\",\n  \"renewal_date\": \"2025-12-08\",\n  \"renewal_price\": 6.99,\n  \"previous_price\": 5.99,\n  \"currency\": \"EUR\",\n  \"billing_cycle\": \"monthly\",\n  \"payment_card_last4\": \"4417\",\n  \"cancel_by_date\": \"2025-11-28\",\n  \"customer_name\": \"Gloria Ostrowski\",\n  \"plan\": \"Print + Digital\",\n  \"renewal_price\": 6.99,\n  \"previous_price\": 5.99,\n  \"currency\": \"EUR\",\n  \"billing_cycle\": \"monthly\",\n  \"payment_card_last4\": \"4417\",\n  \"cancel_by_date\": \"2025-11",
+          "finish_reason": "length",
+          "prompt_n": 788,
+          "prompt_ms": 55279.4,
+          "prompt_tps": 14.25,
+          "predicted_n": 192,
+          "predicted_ms": 82246.2,
+          "decode_tps": 2.32,
+          "draft_n": 272,
+          "draft_n_accepted": 78,
+          "draft_accept_pct": 28.68,
+          "valid_json": false,
+          "speedup_vs_base": 0.61
+        }
+      },
+      "speedup_vs_base": 0.71,
+      "exact_match_base": {
+        "prose": true,
+        "sub_1": true,
+        "sub_2": true
+      }
+    },
+    {
+      "id": "ngram_map_k_m8",
+      "spec_type": "ngram-map-k",
+      "extra_args": [
+        "--spec-type",
+        "ngram-map-k",
+        "--spec-ngram-map-k-size-n",
+        "3",
+        "--spec-ngram-map-k-size-m",
+        "8",
+        "--spec-draft-n-max",
+        "8"
+      ],
+      "status": "ok",
+      "load_s": 6.05,
+      "peak_rss_mib": 1993.4,
+      "avg_decode_tps": 3.31,
+      "avg_prompt_tps": 14.46,
+      "total_draft_n": 335,
+      "total_draft_n_accepted": 107,
+      "overall_accept_pct": 31.94,
+      "prompts": {
+        "prose": {
+          "wall_s": 33.278,
+          "content": "A stovetop pressure cooker traps steam and raises the internal pressure, forcing water into a super‑heated state that cooks at 110–120 °C (230–250 °F) much faster than ambient boiling; for dried beans or tough stew meat this rapid “flash” cooking collapses the food’s structure in minutes—beans become tender and meat becomes juicy—whereas an ordinary pot only reaches a rolling boil, requiring hours of gentle simmering. The sealed environment also eliminates most water loss, concentrating flavors and speeding up nutrient breakdown, so the same ingredients finish cooking dramatically quicker than in a conventional",
+          "finish_reason": "length",
+          "prompt_n": 55,
+          "prompt_ms": 3806.3,
+          "prompt_tps": 14.45,
+          "predicted_n": 128,
+          "predicted_ms": 29457.9,
+          "decode_tps": 4.31,
+          "draft_n": 24,
+          "draft_n_accepted": 7,
+          "draft_accept_pct": 29.17,
+          "valid_json": null,
+          "speedup_vs_base": 0.95
+        },
+        "sub_1": {
+          "wall_s": 136.089,
+          "content": "{\n  \"service_name\": \"Daily Streak Plus (12-month)\",\n  \"customer_name\": \"Priya Nair\",\n  \"plan\": \"Daily Streak Plus (12-month)\",\n  \"renewal_date\": \"2026-06-06\",\n  \"renewal_price\": 86.40,\n  \"currency\": \"SGD\",\n  \"payment_card_last4\": \"4821\",\n  \"cancel_by_date\": \"2026-05-30\",\n  \"old_price\": 72.00,\n  \"new_price\": 86.40,\n  \"customer_name_renewal\": \"Priya Nair\",\n  \"plan_renewal\": \"Daily Streak Plus (12-month)\",\n  \"subscription_type\": \"Renewal reminder\"\n}",
+          "finish_reason": "stop",
+          "prompt_n": 963,
+          "prompt_ms": 65751.4,
+          "prompt_tps": 14.65,
+          "predicted_n": 162,
+          "predicted_ms": 70321.6,
+          "decode_tps": 2.29,
+          "draft_n": 206,
+          "draft_n_accepted": 41,
+          "draft_accept_pct": 19.9,
+          "valid_json": true,
+          "speedup_vs_base": 0.58
+        },
+        "sub_2": {
+          "wall_s": 112.721,
+          "content": "{\n  \"service_name\": \"Breakdown Lane\",\n  \"customer_name\": \"Gloria Ostrowski\",\n  \"plan\": \"Print + Digital\",\n  \"renewal_date\": \"2025-12-08\",\n  \"renewal_price\": 6.99,\n  \"previous_price\": 5.99,\n  \"currency\": \"EUR\",\n  \"billing_cycle\": \"monthly\",\n  \"payment_card_last4\": \"4417\",\n  \"cancel_by_date\": \"2025-11-28\",\n  \"customer_name\": \"Gloria Ostrowski\",\n  \"plan\": \"Print + Digital\",\n  \"renewal_price\": 6.99,\n  \"previous_price\": 5.99,\n  \"currency\": \"EUR\",\n  \"billing_cycle\": \"monthly\",\n  \"payment_card_last4\": \"4417\",\n  \"cancel_by_date\": \"2025-11",
+          "finish_reason": "length",
+          "prompt_n": 788,
+          "prompt_ms": 55187.5,
+          "prompt_tps": 14.28,
+          "predicted_n": 192,
+          "predicted_ms": 57522.3,
+          "decode_tps": 3.32,
+          "draft_n": 105,
+          "draft_n_accepted": 59,
+          "draft_accept_pct": 56.19,
+          "valid_json": false,
+          "speedup_vs_base": 0.87
+        }
+      },
+      "speedup_vs_base": 0.81,
+      "exact_match_base": {
+        "prose": true,
+        "sub_1": true,
+        "sub_2": true
+      }
+    },
+    {
+      "id": "ngram_cache_m8",
+      "spec_type": "ngram-cache",
+      "extra_args": [
+        "--spec-type",
+        "ngram-cache",
+        "--spec-draft-n-max",
+        "8"
+      ],
+      "status": "ok",
+      "load_s": 6.05,
+      "peak_rss_mib": 1994.2,
+      "avg_decode_tps": 2.81,
+      "avg_prompt_tps": 14.53,
+      "total_draft_n": 588,
+      "total_draft_n_accepted": 175,
+      "overall_accept_pct": 29.76,
+      "prompts": {
+        "prose": {
+          "wall_s": 35.579,
+          "content": "A stovetop pressure cooker traps steam and raises the internal pressure, forcing water into a super‑heated state that cooks at 110–120 °C (230–250 °F) much faster than ambient boiling; for dried beans or tough stew meat this rapid “flash” cooking collapses the food’s structure in minutes—beans become tender and meat becomes juicy—whereas an ordinary pot only reaches a rolling boil, requiring hours of gentle simmering. The sealed environment also eliminates most water loss, concentrating flavors and speeding up nutrient breakdown, so the same ingredients finish cooking dramatically quicker than in a conventional",
+          "finish_reason": "length",
+          "prompt_n": 55,
+          "prompt_ms": 3774.7,
+          "prompt_tps": 14.57,
+          "predicted_n": 128,
+          "predicted_ms": 31788.7,
+          "decode_tps": 4.0,
+          "draft_n": 40,
+          "draft_n_accepted": 7,
+          "draft_accept_pct": 17.5,
+          "valid_json": null,
+          "speedup_vs_base": 0.88
+        },
+        "sub_1": {
+          "wall_s": 147.537,
+          "content": "{\n  \"service_name\": \"Daily Streak Plus (12-month)\",\n  \"customer_name\": \"Priya Nair\",\n  \"plan\": \"Daily Streak Plus (12-month)\",\n  \"renewal_date\": \"2026-06-06\",\n  \"renewal_price\": 86.40,\n  \"currency\": \"SGD\",\n  \"payment_card_last4\": \"4821\",\n  \"cancel_by_date\": \"2026-05-30\",\n  \"old_price\": 72.00,\n  \"new_price\": 86.40,\n  \"customer_name_renewal\": \"Priya Nair\",\n  \"plan_renewal\": \"Daily Streak Plus (12-month)\",\n  \"subscription_type\": \"Renewal reminder\"\n}",
+          "finish_reason": "stop",
+          "prompt_n": 963,
+          "prompt_ms": 65532.3,
+          "prompt_tps": 14.7,
+          "predicted_n": 162,
+          "predicted_ms": 81989.0,
+          "decode_tps": 1.96,
+          "draft_n": 276,
+          "draft_n_accepted": 59,
+          "draft_accept_pct": 21.38,
+          "valid_json": true,
+          "speedup_vs_base": 0.49
+        },
+        "sub_2": {
+          "wall_s": 132.65,
+          "content": "{\n  \"service_name\": \"Breakdown Lane\",\n  \"customer_name\": \"Gloria Ostrowski\",\n  \"plan\": \"Print + Digital\",\n  \"renewal_date\": \"2025-12-08\",\n  \"renewal_price\": 6.99,\n  \"previous_price\": 5.99,\n  \"currency\": \"EUR\",\n  \"billing_cycle\": \"monthly\",\n  \"payment_card_last4\": \"4417\",\n  \"cancel_by_date\": \"2025-11-28\",\n  \"customer_name\": \"Gloria Ostrowski\",\n  \"plan\": \"Print + Digital\",\n  \"renewal_price\": 6.99,\n  \"previous_price\": 5.99,\n  \"currency\": \"EUR\",\n  \"billing_cycle\": \"monthly\",\n  \"payment_card_last4\": \"4417\",\n  \"cancel_by_date\": \"2025-11",
+          "finish_reason": "length",
+          "prompt_n": 788,
+          "prompt_ms": 55036.5,
+          "prompt_tps": 14.32,
+          "predicted_n": 192,
+          "predicted_ms": 77603.0,
+          "decode_tps": 2.46,
+          "draft_n": 272,
+          "draft_n_accepted": 109,
+          "draft_accept_pct": 40.07,
+          "valid_json": false,
+          "speedup_vs_base": 0.64
+        }
+      },
+      "speedup_vs_base": 0.68,
+      "exact_match_base": {
+        "prose": true,
+        "sub_1": true,
+        "sub_2": true
+      }
+    }
+  ]
+}

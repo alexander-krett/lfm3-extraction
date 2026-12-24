@@ -1,0 +1,27 @@
+### date
+2026-12-23T03:21:54Z
+
+### cpu binary --version
+version: 1.2.0-dev (build 13638, commit cbe12fcef)
+built with GNU 14.2.0 for Linux aarch64
+
+### cpu binary spec types
+--spec-draft-n-max N                    number of tokens to draft for speculative decoding (default: 3)
+--spec-draft-ngl, -ngld, --gpu-layers-draft, --n-gpu-layers-draft N
+--spec-type none,draft-simple,draft-eagle3,draft-mtp,draft-dflash,draft-dspark,draft-dflash2,draft-lilicorr,ngram-simple,ngram-map-k,ngram-map-k4v,ngram-mod,ngram-cache
+--draft, --draft-n, --draft-max N       the argument has been removed. use --spec-draft-n-max or
+
+### vulkan binary ldd missing check
+none
+
+### vulkan binary --version
+version: 1.2.0-dev (build 13638, commit cbe12fcef)
+built with GNU 14.2.0 for Linux aarch64
+
+### vulkan binary --list-devices (unfiltered)
+Available devices:
+  Vulkan0: Turnip Adreno (TM) 702 (1833 MiB, 1833 MiB free)
+
+### vulkan binary --list-devices (GGML_VK_VISIBLE_DEVICES=0)
+Available devices:
+  Vulkan0: Turnip Adreno (TM) 702 (1833 MiB, 1833 MiB free)

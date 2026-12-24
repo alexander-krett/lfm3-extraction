@@ -1,0 +1,97 @@
+{
+  "meta": {
+    "timestamp_utc": "2026-12-23T03:23:12Z",
+    "target_file": "LFM3-1.7B-QAD-Q4_0.gguf",
+    "ctx_size": 2048,
+    "threads": 4,
+    "max_tokens": 128,
+    "prompt_ids": [
+      "prose"
+    ],
+    "mode": "smoke",
+    "vk_server_bin": "/home/arduino/github/lfm3-bench/bin/llama-b13638-vulkan/llama-server",
+    "cpu_server_bin": "/home/arduino/github/lfm3-bench/bin/llama-b13638-cpu/llama-server"
+  },
+  "results": [
+    {
+      "id": "base_cpu",
+      "family": "baseline",
+      "drafter": null,
+      "spec_type": null,
+      "n_max": null,
+      "ngl": 0,
+      "ngld": null,
+      "backend": "cpu",
+      "server_bin": "/home/arduino/github/lfm3-bench/bin/llama-b13638-cpu/llama-server",
+      "flash_attn": "on",
+      "status": "ok",
+      "load_s": 8.16,
+      "peak_rss_mib": 1910.1,
+      "avg_decode_tps": 4.84,
+      "avg_prompt_tps": 13.95,
+      "total_draft_n": null,
+      "total_draft_n_accepted": null,
+      "overall_accept_pct": null,
+      "prompts": {
+        "prose": {
+          "wall_s": 28.413,
+          "content": "Speculative decoding uses a small, fast draft model to generate several tokens ahead of the main large model; then the large model verifies them in parallel and accepts the longest accepted prefix, effectively reducing the number of expensive forward passes needed per token. For example, if a draft model guesses \"The quick brown fox jumps over the lazy dog\" and the target LLM confirms all seven tokens as correct, inference time drops from one full LLM call to roughly one verification pass plus a few cheap draft steps, speeding up generation by orders of magnitude on long sequences.\n\n**Concise paragraph:** Speculative decoding speeds up language",
+          "finish_reason": "length",
+          "prompt_n": 30,
+          "prompt_ms": 2151.1,
+          "prompt_tps": 13.95,
+          "predicted_n": 128,
+          "predicted_ms": 26239.5,
+          "decode_tps": 4.84,
+          "draft_n": null,
+          "draft_n_accepted": null,
+          "draft_accept_pct": null
+        }
+      },
+      "log_stats": {},
+      "speedup_vs_base_cpu": 1.0,
+      "speedup_vs_base_gpu": null,
+      "exact_match_base_cpu": {
+        "prose": true
+      }
+    },
+    {
+      "id": "base_gpu",
+      "family": "baseline",
+      "drafter": null,
+      "spec_type": null,
+      "n_max": null,
+      "ngl": 99,
+      "ngld": null,
+      "backend": "gpu",
+      "server_bin": "/home/arduino/github/lfm3-bench/bin/llama-b13638-vulkan/llama-server",
+      "flash_attn": "on",
+      "status": "failed",
+      "error": "Prompt 'prose' failed: Remote end closed connection without response",
+      "log_tail": "0.00.324.256 W srv  server_setup: security: no API key is set and CORS allows all origins (see https://github.com/ggml-org/llama.cpp/pull/25655)\n0.00.331.806 I srv    load_model: loading model '/home/arduino/github/lfm3-bench/models/LFM3-1.7B-QAD-Q4_0.gguf'\n0.01.974.815 W common_fit_params: failed to fit params to free device memory: n_gpu_layers already set by user to 99, abort\n0.05.192.113 I cmn          init: llama threadpool init, n_threads = 4\n0.40.694.469 I srv    load_model: initializing, n_slots = 1, n_ctx_slot = 2048, kv_unified = 'false'\n0.40.694.551 I srv    load_model: prompt sharing between slots is disabled: single slot\n0.40.728.472 I srv          init: chat template supports preserving reasoning, consider enabling it via --reasoning-preserve\n0.40.728.672 I srv  server_run_i: model loaded\n0.40.730.394 I srv  server_on_li: listening on http://localhost:18080\n0.40.770.981 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = -1\n0.40.771.295 I slot launch_slot_: id  0 | task 0 | processing task, is_child = 0\n0.49.252.948 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =      1, progress = 0.03, t =   8.48 s / 0.12 tokens per second\n1.15.827.631 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =     26, progress = 0.87, t =  35.06 s / 0.74 tokens per second\n1.25.616.508 E ggml_vulkan: device lost on Vulkan0\n1.25.616.532 E ggml_vulkan: ctx->device->device.waitForFences({ ctx->almost_ready_fence }, true, UINT64_MAX) at /home/runner/work/llama.cpp/llama.cpp/ggml/src/ggml-vulkan/ggml-vulkan.cpp:390",
+      "load_s": 40.81,
+      "peak_rss_mib": 416.5,
+      "prompts": {},
+      "log_stats": {}
+    },
+    {
+      "id": "dflash2_q4_dg",
+      "family": "dflash2",
+      "drafter": "LFM3-1.7B-DFlash2-Q4_0.gguf",
+      "spec_type": "draft-dflash2",
+      "n_max": 15,
+      "ngl": 0,
+      "ngld": 99,
+      "backend": "draft-gpu",
+      "server_bin": "/home/arduino/github/lfm3-bench/bin/llama-b13638-vulkan/llama-server",
+      "flash_attn": "on",
+      "status": "failed",
+      "error": "Prompt 'prose' failed: HTTP Error 500: Internal Server Error",
+      "log_tail": "0.34.272.893 I slot launch_slot_: id  0 | task 0 | processing task, is_child = 0\n0.39.668.279 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =      1, progress = 0.03, t =   4.35 s / 0.23 tokens per second\n2.15.573.918 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =     26, progress = 0.87, t =  99.66 s / 0.26 tokens per second\n2.40.303.593 E ggml_vulkan: device lost on Vulkan0\n2.40.303.644 E ggml_vulkan: ctx->device->device.waitForFences({ ctx->almost_ready_fence }, true, UINT64_MAX) at /home/runner/work/llama.cpp/llama.cpp/ggml/src/ggml-vulkan/ggml-vulkan.cpp:390\n2.45.983.682 E graph_compute: ggml_backend_sched_graph_compute_async failed with error -1\n2.45.983.696 E process_ubatch: failed to compute graph, compute status: -1\n2.45.983.707 W decode: removing memory module entries for seq_id = 0, pos = [30, +inf)\n2.45.983.810 E srv        decode: Compute error. off = 0, n_batch = 2048, ret = -3\n2.45.983.813 E srv    send_error: task id = 0, error: Compute error.\n2.45.983.880 W srv          stop: cancel task, id_task = 0\n2.45.984.529 I slot      release: id  0 | task 0 | stop processing: n_tokens = 46, truncated = 0\n2.45.989.805 E srv  update_slots: decode() failed: Compute error.\n2.45.990.049 I srv    operator(): operator(): cleaning up before exit...\n2.46.381.439 W ~llama_context:    Vulkan0 compute buffer size of  80.9773 MiB, does not match expectation of  77.4473 MiB",
+      "load_s": 34.31,
+      "peak_rss_mib": 521.1,
+      "prompts": {},
+      "log_stats": {}
+    }
+  ]
+}

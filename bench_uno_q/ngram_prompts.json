@@ -1,0 +1,72 @@
+[
+  {
+    "id": "prose",
+    "source": "neutral-prose",
+    "max_tokens": 128,
+    "is_json": false,
+    "messages": [
+      {
+        "role": "user",
+        "content": "In one concise paragraph of about 90 to 110 words, explain how a stovetop pressure cooker cooks food faster than an ordinary pot, using dried beans or tough stew meat as a concrete example."
+      }
+    ]
+  },
+  {
+    "id": "sub_1",
+    "source": "LiquidAI/structured-extraction:test_unseen[1]",
+    "doc_type": "subscription_renewal_notice",
+    "language": "en",
+    "max_tokens": 192,
+    "is_json": true,
+    "gold_keys": [
+      "service_name",
+      "customer_name",
+      "plan",
+      "renewal_date",
+      "renewal_price",
+      "currency",
+      "payment_card_last4",
+      "cancel_by_date"
+    ],
+    "messages": [
+      {
+        "role": "system",
+        "content": "Extract the information from the document into a JSON object that follows the schema below, with these rules:\n\n1. Output exactly one JSON object with exactly the keys of the schema, in schema order, at every nesting level. No extra keys, no prose, no code fences.\n2. String values are copied from the document exactly as written: same language, script, spelling and capitalization. Never translate or paraphrase. Leave out field labels (\"Order no.:\"), surrounding quotes and trailing punctuation. For person names, leave out honorifics and courtesy titles (Mr, Mrs, Dr, Prof, Herr, Frau, Mme, M., Sr., Sra., 様, さん, 先生, 님, г-н). Phone numbers, IDs, emails, URLs and codes are copied as written. A value printed over several lines is joined with \", \".\n3. Dates are `YYYY-MM-DD` and times are `HH:MM` on a 24-hour clock, whatever the document's local format, language or calendar (a Buddhist-era year 2569 is 2026).\n4. Amounts and quantities are JSON numbers: no currency symbol, no thousands separator, dot as the decimal separator (`1.234,50 €` -> `1234.5`, `¥12,800` -> `12800`).\n5. A currency field holds the ISO 4217 code (EUR, USD, JPY, ...) of the amounts in the document.\n6. Booleans are `true` or `false` only when the document states it; otherwise `null`.\n7. Enum fields take one of the schema's allowed values, chosen by meaning even when the document is in another language.\n8. If the document does not contain the information for a field, the value is `null`. Never guess, infer from outside knowledge, or compute a value that is not printed. An array with no entries is `[]`.\n9. Array items follow the order they appear in the document.\n10. When the document mentions several candidate values (an old and a new date, a previous balance and the amount due, a CC'd person and an attendee), use the one the field description asks for; updated values replace superseded ones.\n\nSchema:\n{\"title\": \"Subscription renewal notice\", \"type\": \"object\", \"properties\": {\"service_name\": {\"type\": \"string\", \"description\": \"Name of the subscribed service\"}, \"customer_name\": {\"type\": [\"string\", \"null\"], \"description\": \"Subscriber's name\"}, \"plan\": {\"type\": [\"string\", \"null\"], \"description\": \"Plan name as written\"}, \"renewal_date\": {\"type\": \"string\", \"format\": \"date\", \"description\": \"Date of the upcoming renewal\"}, \"renewal_price\": {\"type\": \"number\", \"description\": \"Price that will be charged at renewal (new price)\"}, \"currency\": {\"type\": \"string\", \"pattern\": \"^[A-Z]{3}$\", \"description\": \"ISO 4217 code\"}, \"payment_card_last4\": {\"type\": [\"string\", \"null\"], \"description\": \"Last digits of the card on file as written\"}, \"cancel_by_date\": {\"type\": [\"string\", \"null\"], \"format\": \"date\", \"description\": \"Last day to cancel to avoid the charge\"}}, \"required\": [\"service_name\", \"customer_name\", \"plan\", \"renewal_date\", \"renewal_price\", \"currency\", \"payment_card_last4\", \"cancel_by_date\"], \"additionalProperties\": false}"
+      },
+      {
+        "role": "user",
+        "content": "MiraLingo\nRenewal reminder  •  26/05/2026 09:14\n\nHi Priya Nair,\n\nYour Daily Streak Plus (12-month) plan will renew on 06/06/2026.\nNew price at renewal: S$86.40 for 12 months (billing currency: SGD).\nOld price: S$72.00.\nWe'll charge the card ending 4821 on 06/06/2026.\nTo stop this charge, cancel by 30/05/2026.\n\nLast payment received: S$68.00 on 06/06/2025.\n\n--- earlier message 24/05/2026 18:02 ---\nMiraLingo Support: Your last payment of S$68.00 was received for your Daily Streak Plus (12-month) plan. Standard renewal price is now S$86.40; old price was S$72.00. If you do nothing, your card ending 4821 will be charged automatically."
+      }
+    ]
+  },
+  {
+    "id": "sub_2",
+    "source": "LiquidAI/structured-extraction:test_unseen[9]",
+    "doc_type": "subscription_renewal_notice",
+    "language": "en",
+    "max_tokens": 192,
+    "is_json": true,
+    "gold_keys": [
+      "service_name",
+      "customer_name",
+      "plan",
+      "renewal_date",
+      "renewal_price",
+      "previous_price",
+      "currency",
+      "billing_cycle",
+      "payment_card_last4",
+      "cancel_by_date"
+    ],
+    "messages": [
+      {
+        "role": "system",
+        "content": "Extract the information from the document into a JSON object that follows the schema below, with these rules:\n\n1. Output exactly one JSON object with exactly the keys of the schema, in schema order, at every nesting level. No extra keys, no prose, no code fences.\n2. String values are copied from the document exactly as written: same language, script, spelling and capitalization. Never translate or paraphrase. Leave out field labels (\"Order no.:\"), surrounding quotes and trailing punctuation. For person names, leave out honorifics and courtesy titles (Mr, Mrs, Dr, Prof, Herr, Frau, Mme, M., Sr., Sra., 様, さん, 先生, 님, г-н). Phone numbers, IDs, emails, URLs and codes are copied as written. A value printed over several lines is joined with \", \".\n3. Dates are `YYYY-MM-DD` and times are `HH:MM` on a 24-hour clock, whatever the document's local format, language or calendar (a Buddhist-era year 2569 is 2026).\n4. Amounts and quantities are JSON numbers: no currency symbol, no thousands separator, dot as the decimal separator (`1.234,50 €` -> `1234.5`, `¥12,800` -> `12800`).\n5. A currency field holds the ISO 4217 code (EUR, USD, JPY, ...) of the amounts in the document.\n6. Booleans are `true` or `false` only when the document states it; otherwise `null`.\n7. Enum fields take one of the schema's allowed values, chosen by meaning even when the document is in another language.\n8. If the document does not contain the information for a field, the value is `null`. Never guess, infer from outside knowledge, or compute a value that is not printed. An array with no entries is `[]`.\n9. Array items follow the order they appear in the document.\n10. When the document mentions several candidate values (an old and a new date, a previous balance and the amount due, a CC'd person and an attendee), use the one the field description asks for; updated values replace superseded ones.\n\nSchema:\n{\"title\": \"Subscription renewal notice\", \"type\": \"object\", \"properties\": {\"service_name\": {\"type\": \"string\", \"description\": \"Name of the subscribed service\"}, \"customer_name\": {\"type\": [\"string\", \"null\"], \"description\": \"Subscriber's name\"}, \"plan\": {\"type\": [\"string\", \"null\"], \"description\": \"Plan name as written\"}, \"renewal_date\": {\"type\": \"string\", \"format\": \"date\", \"description\": \"Date of the upcoming renewal\"}, \"renewal_price\": {\"type\": \"number\", \"description\": \"Price that will be charged at renewal (new price)\"}, \"previous_price\": {\"type\": [\"number\", \"null\"], \"description\": \"Price before the change, if mentioned\"}, \"currency\": {\"type\": \"string\", \"pattern\": \"^[A-Z]{3}$\", \"description\": \"ISO 4217 code\"}, \"billing_cycle\": {\"type\": \"string\", \"enum\": [\"monthly\", \"quarterly\", \"yearly\"], \"description\": \"Billing cycle of the renewal\"}, \"payment_card_last4\": {\"type\": [\"string\", \"null\"], \"description\": \"Last digits of the card on file as written\"}, \"cancel_by_date\": {\"type\": [\"string\", \"null\"], \"format\": \"date\", \"description\": \"Last day to cancel to avoid the charge\"}}, \"required\": [\"service_name\", \"customer_name\", \"plan\", \"renewal_date\", \"renewal_price\", \"previous_price\", \"currency\", \"billing_cycle\", \"payment_card_last4\", \"cancel_by_date\"], \"additionalProperties\": false}"
+      },
+      {
+        "role": "user",
+        "content": "NORTHGATE MOTOR CLUB\nMember Publications Office\n4820 Kestrel Avenue, Suite 210\nColumbus, OH 43229\n(800) 555-0138 · memberservices@northgateclub.example\n\nNovember 13, 2025\n\nMs. Gloria Ostrowski\n1147 Birch Hollow Drive\nDayton, OH 45419\n\nRe: Renewal notice — your Breakdown Lane subscription (Account NMC-0217749)\n\nDear Ms. Ostrowski,\n\nWe're writing a little early this year so nobody gets suprised at renewal time. Your subscription to Breakdown Lane, our roadside-rescue and car-care magazine, will renew on December 8, 2025. Starting with that issue, the monthly rate on the Print + Digital plan goes from $5.99 to $6.99 — our first rate change since 2022.\n\nHere is how the rates stack up (apologies for the crooked columns; the mail house had printer trouble):\n\nCurrent rate:        $5.99 / month\n   New rate as of 12/08/2025:          $6.99 / month\n      Prefer one bill a year?   Switch to annual: $69.00 (save $14.88)\n\nIf you would rather not renew, just call or write by November 28, 2025 and we'll stop the renewal before anything is charged. Otherwise we'll bill $6.99 to the card ending in 4417 on file, on December 8, 2025 and monthly after that.\n\nEvery issue still comes with tow-truck diaries, fault-finding guides, and the classifieds readers love. Thanks for being a memeber all these years.\n\nWarm regards,\n\nRhonda Vasko\nRenewals Desk, Northgate Motor Club\n\nP.S. Lock in paperless delivery at northgateclub.example/paperless and we'll email your issues the same day they print."
+      }
+    ]
+  }
+]

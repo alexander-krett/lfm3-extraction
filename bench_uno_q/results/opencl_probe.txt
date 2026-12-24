@@ -1,0 +1,66 @@
+### lib dir
+total 59796
+drwxr-xr-x 4 arduino arduino     4096 Dec 22 21:01 .
+drwxr-xr-x 5 arduino arduino     4096 Dec 22 21:01 ..
+drwxr-xr-x 4 arduino arduino     4096 Dec 22 21:01 cmake
+lrwxrwxrwx 1 arduino arduino       17 Dec 22 21:01 libggml-base.so -> libggml-base.so.1
+lrwxrwxrwx 1 arduino arduino       21 Dec 22 21:01 libggml-base.so.1 -> libggml-base.so.1.3.0
+-rw-r--r-- 1 arduino arduino  1019624 Dec 22 20:53 libggml-base.so.1.3.0
+lrwxrwxrwx 1 arduino arduino       16 Dec 22 21:01 libggml-cpu.so -> libggml-cpu.so.1
+lrwxrwxrwx 1 arduino arduino       20 Dec 22 21:01 libggml-cpu.so.1 -> libggml-cpu.so.1.3.0
+-rw-r--r-- 1 arduino arduino   864080 Dec 22 20:54 libggml-cpu.so.1.3.0
+lrwxrwxrwx 1 arduino arduino       20 Dec 22 21:01 libggml-hexagon.so -> libggml-hexagon.so.1
+lrwxrwxrwx 1 arduino arduino       24 Dec 22 21:01 libggml-hexagon.so.1 -> libggml-hexagon.so.1.3.0
+-rw-r--r-- 1 arduino arduino   727768 Dec 22 20:53 libggml-hexagon.so.1.3.0
+-rw-r--r-- 1 arduino arduino  2050024 Dec 22 20:59 libggml-htp-v73.so
+-rw-r--r-- 1 arduino arduino  2054440 Dec 22 21:00 libggml-htp-v75.so
+-rw-r--r-- 1 arduino arduino  2050504 Dec 22 21:00 libggml-htp-v79.so
+-rw-r--r-- 1 arduino arduino  2078888 Dec 22 21:00 libggml-htp-v81.so
+-rw-r--r-- 1 arduino arduino  2078888 Dec 22 21:01 libggml-htp-v85.so
+lrwxrwxrwx 1 arduino arduino       19 Dec 22 21:01 libggml-opencl.so -> libggml-opencl.so.1
+lrwxrwxrwx 1 arduino arduino       23 Dec 22 21:01 libggml-opencl.so.1 -> libggml-opencl.so.1.3.0
+-rw-r--r-- 1 arduino arduino  5150096 Dec 22 20:54 libggml-opencl.so.1.3.0
+lrwxrwxrwx 1 arduino arduino       16 Dec 22 21:01 libggml-rpc.so -> libggml-rpc.so.1
+lrwxrwxrwx 1 arduino arduino       20 Dec 22 21:01 libggml-rpc.so.1 -> libggml-rpc.so.1.3.0
+-rw-r--r-- 1 arduino arduino   344832 Dec 22 20:53 libggml-rpc.so.1.3.0
+lrwxrwxrwx 1 arduino arduino       12 Dec 22 21:01 libggml.so -> libggml.so.1
+lrwxrwxrwx 1 arduino arduino       16 Dec 22 21:01 libggml.so.1 -> libggml.so.1.3.0
+-rw-r--r-- 1 arduino arduino    78088 Dec 22 20:54 libggml.so.1.3.0
+-rw-r--r-- 1 arduino arduino    74504 Dec 22 21:00 libllama-batched-bench-impl.so
+-rw-r--r-- 1 arduino arduino   400576 Dec 22 21:00 libllama-bench-impl.so
+-rw-r--r-- 1 arduino arduino   235808 Dec 22 21:01 libllama-cli-impl.so
+lrwxrwxrwx 1 arduino arduino       20 Dec 22 21:01 libllama-common.so -> libllama-common.so.1
+lrwxrwxrwx 1 arduino arduino       24 Dec 22 21:01 libllama-common.so.1 -> libllama-common.so.1.2.0
+-rw-r--r-- 1 arduino arduino 15565480 Dec 22 20:58 libllama-common.so.1.2.0
+-rw-r--r-- 1 arduino arduino   169224 Dec 22 21:00 libllama-completion-impl.so
+-rw-r--r-- 1 arduino arduino    73944 Dec 22 21:00 libllama-fit-params-impl.so
+-rw-r--r-- 1 arduino arduino   153408 Dec 22 21:00 libllama-perplexity-impl.so
+-rw-r--r-- 1 arduino arduino   147840 Dec 22 21:00 libllama-quantize-impl.so
+-rw-r--r-- 1 arduino arduino 17254064 Dec 22 21:01 libllama-server-impl.so
+lrwxrwxrwx 1 arduino arduino       13 Dec 22 21:01 libllama.so -> libllama.so.1
+lrwxrwxrwx 1 arduino arduino       17 Dec 22 21:01 libllama.so.1 -> libllama.so.1.2.0
+-rw-r--r-- 1 arduino arduino  5640488 Dec 22 20:56 libllama.so.1.2.0
+lrwxrwxrwx 1 arduino arduino       12 Dec 22 21:01 libmtmd.so -> libmtmd.so.1
+lrwxrwxrwx 1 arduino arduino       16 Dec 22 21:01 libmtmd.so.1 -> libmtmd.so.1.2.0
+-rw-r--r-- 1 arduino arduino  2950336 Dec 22 20:57 libmtmd.so.1.2.0
+drwxr-xr-x 2 arduino arduino     4096 Dec 22 21:01 pkgconfig
+### ldd llama-server missing
+none
+### ldd libggml-opencl missing
+none
+### --list-devices (RUSTICL_ENABLE=freedreno)
+0.00.349.973 W ggml_opencl: unsupported GPU 'FD702'.
+0.00.349.991 W ggml_opencl: drop unsupported device 'FD702'.
+0.00.350.566 E ggml-hex: failed to load libcdsprpc.so: libcdsprpc.so: cannot open shared object file: No such file or directory
+Available devices:
+  (none)
+### llama-bench --list-devices (RUSTICL_ENABLE=freedreno)
+ggml_opencl: selected platform: 'rusticl'
+
+ggml_opencl: device: 'FD702 (OpenCL 3.0 )'
+ggml_opencl: unsupported GPU 'FD702'.
+ggml_opencl: drop unsupported device 'FD702'.
+ggml-hex: Loading driver libcdsprpc.so
+ggml-hex: failed to load libcdsprpc.so: libcdsprpc.so: cannot open shared object file: No such file or directory
+Available devices:
+  (none)

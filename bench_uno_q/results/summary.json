@@ -1,0 +1,428 @@
+{
+  "meta": {
+    "timestamp_utc": "2026-12-23T03:30:21Z",
+    "target_file": "LFM3-1.7B-QAD-Q4_0.gguf",
+    "ctx_size": 2048,
+    "threads": 4,
+    "max_tokens": 128,
+    "prompt_ids": [
+      "prose",
+      "json"
+    ],
+    "mode": "full",
+    "vk_server_bin": "/home/arduino/github/lfm3-bench/bin/llama-b13638-vulkan/llama-server",
+    "cpu_server_bin": "/home/arduino/github/lfm3-bench/bin/llama-b13638-cpu/llama-server"
+  },
+  "results": [
+    {
+      "id": "base_cpu",
+      "family": "baseline",
+      "drafter": null,
+      "spec_type": null,
+      "n_max": null,
+      "ngl": 0,
+      "ngld": null,
+      "backend": "cpu",
+      "server_bin": "/home/arduino/github/lfm3-bench/bin/llama-b13638-cpu/llama-server",
+      "flash_attn": "on",
+      "status": "ok",
+      "load_s": 6.3,
+      "peak_rss_mib": 1971.4,
+      "avg_decode_tps": 4.52,
+      "avg_prompt_tps": 14.53,
+      "total_draft_n": null,
+      "total_draft_n_accepted": null,
+      "overall_accept_pct": null,
+      "prompts": {
+        "prose": {
+          "wall_s": 30.276,
+          "content": "A stovetop pressure cooker traps steam and raises the internal pressure, forcing water into a super\u2011heated state that cooks at 110\u2013120\u202f\u00b0C (230\u2013250\u202f\u00b0F) much faster than ambient boiling; for dried beans or tough stew meat this rapid \u201cflash\u201d cooking collapses the food\u2019s structure in minutes\u2014beans become tender and meat becomes juicy\u2014whereas an ordinary pot only reaches a rolling boil, requiring hours of gentle simmering. The sealed environment also eliminates most water loss, concentrating flavors and speeding up nutrient breakdown, so the same ingredients finish cooking dramatically quicker than in a conventional",
+          "finish_reason": "length",
+          "prompt_n": 55,
+          "prompt_ms": 3784.1,
+          "prompt_tps": 14.53,
+          "predicted_n": 128,
+          "predicted_ms": 26473.0,
+          "decode_tps": 4.8,
+          "draft_n": null,
+          "draft_n_accepted": null,
+          "draft_accept_pct": null
+        },
+        "json": {
+          "wall_s": 63.028,
+          "content": "{\n  \"vendor\": \"HARBORVIEW FREIGHT CO.\",\n  \"invoice_number\": \"HV-2026-0842\",\n  \"issue_date\": \"2026-04-18\",\n  \"recipient_name\": \"Hannah Lindqvist\",\n  \"delivery_date\": \"2026-04-23\",\n  \"service_level\": \"express\",\n  \"total_amount\": 328.5,\n  \"currency\": \"USD\",\n  \"payment_status\": \"pending\",\n  \"carrier_tracking_id\": null,\n  \"items\": [\n    {\n      \"description\": \"Cor",
+          "finish_reason": "length",
+          "prompt_n": 480,
+          "prompt_ms": 33038.2,
+          "prompt_tps": 14.53,
+          "predicted_n": 128,
+          "predicted_ms": 29975.4,
+          "decode_tps": 4.24,
+          "draft_n": null,
+          "draft_n_accepted": null,
+          "draft_accept_pct": null
+        }
+      },
+      "log_stats": {},
+      "speedup_vs_base_cpu": 1.0,
+      "speedup_vs_base_gpu": null,
+      "exact_match_base_cpu": {
+        "prose": true,
+        "json": true
+      }
+    },
+    {
+      "id": "base_gpu",
+      "family": "baseline",
+      "drafter": null,
+      "spec_type": null,
+      "n_max": null,
+      "ngl": 99,
+      "ngld": null,
+      "backend": "gpu",
+      "status": "skipped",
+      "error": "GPU/Vulkan disabled or unavailable",
+      "prompts": {}
+    },
+    {
+      "id": "dflash2_q4_cpu",
+      "family": "dflash2",
+      "drafter": "LFM3-1.7B-DFlash2-Q4_0.gguf",
+      "spec_type": "draft-dflash2",
+      "n_max": 15,
+      "ngl": 0,
+      "ngld": 0,
+      "backend": "cpu",
+      "server_bin": "/home/arduino/github/lfm3-bench/bin/llama-b13638-cpu/llama-server",
+      "flash_attn": "on",
+      "status": "ok",
+      "load_s": 11.08,
+      "peak_rss_mib": 2471.5,
+      "avg_decode_tps": 2.02,
+      "avg_prompt_tps": 14.09,
+      "total_draft_n": 1023,
+      "total_draft_n_accepted": 181,
+      "overall_accept_pct": 17.69,
+      "prompts": {
+        "prose": {
+          "wall_s": 178.803,
+          "content": "A stovetop pressure cooker traps steam and raises the internal pressure, forcing water into a super\u2011heated state that cooks at 110\u2013120\u202f\u00b0C (230\u2013250\u202f\u00b0F) much faster than ambient boiling; for dried beans or tough stew meat this rapid \u201cflash\u201d cooking collapses the food\u2019s structure in minutes\u2014beans become tender and meat becomes juicy\u2014whereas an ordinary pot only reaches a rolling boil, requiring hours of gentle simmering. The sealed environment also eliminates most water loss, concentrating flavors and speeding up nutrient breakdown, so the same ingredients finish cooking dramatically quicker than in a conventional",
+          "finish_reason": "length",
+          "prompt_n": 55,
+          "prompt_ms": 3994.6,
+          "prompt_tps": 13.77,
+          "predicted_n": 128,
+          "predicted_ms": 174790.3,
+          "decode_tps": 0.73,
+          "draft_n": 868,
+          "draft_n_accepted": 65,
+          "draft_accept_pct": 7.49
+        },
+        "json": {
+          "wall_s": 71.643,
+          "content": "{\n  \"vendor\": \"HARBORVIEW FREIGHT CO.\",\n  \"invoice_number\": \"HV-2026-0842\",\n  \"issue_date\": \"2026-04-18\",\n  \"recipient_name\": \"Hannah Lindqvist\",\n  \"delivery_date\": \"2026-04-23\",\n  \"service_level\": \"express\",\n  \"total_amount\": 328.5,\n  \"currency\": \"USD\",\n  \"payment_status\": \"pending\",\n  \"carrier_tracking_id\": null,\n  \"items\": [\n    {\n      \"description\": \"Cor",
+          "finish_reason": "length",
+          "prompt_n": 480,
+          "prompt_ms": 33309.9,
+          "prompt_tps": 14.41,
+          "predicted_n": 128,
+          "predicted_ms": 38317.1,
+          "decode_tps": 3.31,
+          "draft_n": 155,
+          "draft_n_accepted": 116,
+          "draft_accept_pct": 74.84
+        }
+      },
+      "log_stats": {
+        "log_draft_raw": "0.74839"
+      },
+      "speedup_vs_base_cpu": 0.45,
+      "speedup_vs_base_gpu": null,
+      "exact_match_base_cpu": {
+        "prose": true,
+        "json": true
+      }
+    },
+    {
+      "id": "dflash2_q4_dg",
+      "family": "dflash2",
+      "drafter": "LFM3-1.7B-DFlash2-Q4_0.gguf",
+      "spec_type": "draft-dflash2",
+      "n_max": 15,
+      "ngl": 0,
+      "ngld": 99,
+      "backend": "draft-gpu",
+      "status": "skipped",
+      "error": "GPU/Vulkan disabled or unavailable",
+      "prompts": {}
+    },
+    {
+      "id": "dflash2_q4_gpu",
+      "family": "dflash2",
+      "drafter": "LFM3-1.7B-DFlash2-Q4_0.gguf",
+      "spec_type": "draft-dflash2",
+      "n_max": 15,
+      "ngl": 99,
+      "ngld": 99,
+      "backend": "gpu",
+      "status": "skipped",
+      "error": "GPU/Vulkan disabled or unavailable",
+      "prompts": {}
+    },
+    {
+      "id": "dflash2_q8_cpu",
+      "family": "dflash2",
+      "drafter": "LFM3-1.7B-DFlash2-Q8_0.gguf",
+      "spec_type": "draft-dflash2",
+      "n_max": 15,
+      "ngl": 0,
+      "ngld": 0,
+      "backend": "cpu",
+      "server_bin": "/home/arduino/github/lfm3-bench/bin/llama-b13638-cpu/llama-server",
+      "flash_attn": "on",
+      "status": "ok",
+      "load_s": 13.09,
+      "peak_rss_mib": 2604.4,
+      "avg_decode_tps": 2.12,
+      "avg_prompt_tps": 13.96,
+      "total_draft_n": 1015,
+      "total_draft_n_accepted": 182,
+      "overall_accept_pct": 17.93,
+      "prompts": {
+        "prose": {
+          "wall_s": 185.168,
+          "content": "A stovetop pressure cooker traps steam and raises the internal pressure, forcing water into a super\u2011heated state that cooks at 110\u2013120\u202f\u00b0C (230\u2013250\u202f\u00b0F) much faster than ambient boiling; for dried beans or tough stew meat this rapid \u201cflash\u201d cooking collapses the food\u2019s structure in minutes\u2014beans become tender and meat becomes juicy\u2014whereas an ordinary pot only reaches a rolling boil, requiring hours of gentle simmering. The sealed environment also eliminates most water loss, concentrating flavors and speeding up nutrient breakdown, so the same ingredients finish cooking dramatically quicker than in a conventional",
+          "finish_reason": "length",
+          "prompt_n": 55,
+          "prompt_ms": 4035.2,
+          "prompt_tps": 13.63,
+          "predicted_n": 128,
+          "predicted_ms": 181116.8,
+          "decode_tps": 0.7,
+          "draft_n": 867,
+          "draft_n_accepted": 65,
+          "draft_accept_pct": 7.5
+        },
+        "json": {
+          "wall_s": 69.446,
+          "content": "{\n  \"vendor\": \"HARBORVIEW FREIGHT CO.\",\n  \"invoice_number\": \"HV-2026-0842\",\n  \"issue_date\": \"2026-04-18\",\n  \"recipient_name\": \"Hannah Lindqvist\",\n  \"delivery_date\": \"2026-04-23\",\n  \"service_level\": \"express\",\n  \"total_amount\": 328.5,\n  \"currency\": \"USD\",\n  \"payment_status\": \"pending\",\n  \"carrier_tracking_id\": null,\n  \"items\": [\n    {\n      \"description\": \"Cor",
+          "finish_reason": "length",
+          "prompt_n": 480,
+          "prompt_ms": 33571.0,
+          "prompt_tps": 14.3,
+          "predicted_n": 128,
+          "predicted_ms": 35858.6,
+          "decode_tps": 3.54,
+          "draft_n": 148,
+          "draft_n_accepted": 117,
+          "draft_accept_pct": 79.05
+        }
+      },
+      "log_stats": {
+        "log_draft_raw": "0.79054"
+      },
+      "speedup_vs_base_cpu": 0.47,
+      "speedup_vs_base_gpu": null,
+      "exact_match_base_cpu": {
+        "prose": true,
+        "json": true
+      }
+    },
+    {
+      "id": "dflash2_q8_dg",
+      "family": "dflash2",
+      "drafter": "LFM3-1.7B-DFlash2-Q8_0.gguf",
+      "spec_type": "draft-dflash2",
+      "n_max": 15,
+      "ngl": 0,
+      "ngld": 99,
+      "backend": "draft-gpu",
+      "status": "skipped",
+      "error": "GPU/Vulkan disabled or unavailable",
+      "prompts": {}
+    },
+    {
+      "id": "dflash2_q8_gpu",
+      "family": "dflash2",
+      "drafter": "LFM3-1.7B-DFlash2-Q8_0.gguf",
+      "spec_type": "draft-dflash2",
+      "n_max": 15,
+      "ngl": 99,
+      "ngld": 99,
+      "backend": "gpu",
+      "status": "skipped",
+      "error": "GPU/Vulkan disabled or unavailable",
+      "prompts": {}
+    },
+    {
+      "id": "dspark_q4_cpu",
+      "family": "dspark",
+      "drafter": "LFM3-1.7B-DSpark-Q4_0.gguf",
+      "spec_type": "draft-dspark",
+      "n_max": 9,
+      "ngl": 0,
+      "ngld": 0,
+      "backend": "cpu",
+      "server_bin": "/home/arduino/github/lfm3-bench/bin/llama-b13638-cpu/llama-server",
+      "flash_attn": "on",
+      "status": "ok",
+      "load_s": 11.58,
+      "peak_rss_mib": 2425.1,
+      "avg_decode_tps": 2.17,
+      "avg_prompt_tps": 14.0,
+      "total_draft_n": 746,
+      "total_draft_n_accepted": 167,
+      "overall_accept_pct": 22.39,
+      "prompts": {
+        "prose": {
+          "wall_s": 142.615,
+          "content": "A stovetop pressure cooker traps steam and raises the internal pressure, forcing water into a super\u2011heated state that cooks at 110\u2013120\u202f\u00b0C (230\u2013250\u202f\u00b0F) much faster than ambient boiling; for dried beans or tough stew meat this rapid \u201cflash\u201d cooking collapses the food\u2019s structure in minutes\u2014beans become tender and meat becomes juicy\u2014whereas an ordinary pot only reaches a rolling boil, requiring hours of gentle simmering. The sealed environment also eliminates most water loss, concentrating flavors and speeding up nutrient breakdown, so the same ingredients finish cooking dramatically quicker than in a conventional",
+          "finish_reason": "length",
+          "prompt_n": 55,
+          "prompt_ms": 3996.0,
+          "prompt_tps": 13.76,
+          "predicted_n": 128,
+          "predicted_ms": 138601.9,
+          "decode_tps": 0.92,
+          "draft_n": 612,
+          "draft_n_accepted": 55,
+          "draft_accept_pct": 8.99
+        },
+        "json": {
+          "wall_s": 70.823,
+          "content": "{\n  \"vendor\": \"HARBORVIEW FREIGHT CO.\",\n  \"invoice_number\": \"HV-2026-0842\",\n  \"issue_date\": \"2026-04-18\",\n  \"recipient_name\": \"Hannah Lindqvist\",\n  \"delivery_date\": \"2026-04-23\",\n  \"service_level\": \"express\",\n  \"total_amount\": 328.5,\n  \"currency\": \"USD\",\n  \"payment_status\": \"pending\",\n  \"carrier_tracking_id\": null,\n  \"items\": [\n    {\n      \"description\": \"Cor",
+          "finish_reason": "length",
+          "prompt_n": 480,
+          "prompt_ms": 33720.9,
+          "prompt_tps": 14.23,
+          "predicted_n": 128,
+          "predicted_ms": 37084.2,
+          "decode_tps": 3.42,
+          "draft_n": 134,
+          "draft_n_accepted": 112,
+          "draft_accept_pct": 83.58
+        }
+      },
+      "log_stats": {
+        "log_draft_raw": "0.83582"
+      },
+      "speedup_vs_base_cpu": 0.48,
+      "speedup_vs_base_gpu": null,
+      "exact_match_base_cpu": {
+        "prose": true,
+        "json": true
+      }
+    },
+    {
+      "id": "dspark_q4_dg",
+      "family": "dspark",
+      "drafter": "LFM3-1.7B-DSpark-Q4_0.gguf",
+      "spec_type": "draft-dspark",
+      "n_max": 9,
+      "ngl": 0,
+      "ngld": 99,
+      "backend": "draft-gpu",
+      "status": "skipped",
+      "error": "GPU/Vulkan disabled or unavailable",
+      "prompts": {}
+    },
+    {
+      "id": "dspark_q4_gpu",
+      "family": "dspark",
+      "drafter": "LFM3-1.7B-DSpark-Q4_0.gguf",
+      "spec_type": "draft-dspark",
+      "n_max": 9,
+      "ngl": 99,
+      "ngld": 99,
+      "backend": "gpu",
+      "status": "skipped",
+      "error": "GPU/Vulkan disabled or unavailable",
+      "prompts": {}
+    },
+    {
+      "id": "dspark_q8_cpu",
+      "family": "dspark",
+      "drafter": "LFM3-1.7B-DSpark-Q8_0.gguf",
+      "spec_type": "draft-dspark",
+      "n_max": 9,
+      "ngl": 0,
+      "ngld": 0,
+      "backend": "cpu",
+      "server_bin": "/home/arduino/github/lfm3-bench/bin/llama-b13638-cpu/llama-server",
+      "flash_attn": "on",
+      "status": "ok",
+      "load_s": 13.09,
+      "peak_rss_mib": 2630.4,
+      "avg_decode_tps": 2.15,
+      "avg_prompt_tps": 14.0,
+      "total_draft_n": 734,
+      "total_draft_n_accepted": 168,
+      "overall_accept_pct": 22.89,
+      "prompts": {
+        "prose": {
+          "wall_s": 142.309,
+          "content": "A stovetop pressure cooker traps steam and raises the internal pressure, forcing water into a super\u2011heated state that cooks at 110\u2013120\u202f\u00b0C (230\u2013250\u202f\u00b0F) much faster than ambient boiling; for dried beans or tough stew meat this rapid \u201cflash\u201d cooking collapses the food\u2019s structure in minutes\u2014beans become tender and meat becomes juicy\u2014whereas an ordinary pot only reaches a rolling boil, requiring hours of gentle simmering. The sealed environment also eliminates most water loss, concentrating flavors and speeding up nutrient breakdown, so the same ingredients finish cooking dramatically quicker than in a conventional",
+          "finish_reason": "length",
+          "prompt_n": 55,
+          "prompt_ms": 4013.2,
+          "prompt_tps": 13.7,
+          "predicted_n": 128,
+          "predicted_ms": 138280.6,
+          "decode_tps": 0.92,
+          "draft_n": 594,
+          "draft_n_accepted": 57,
+          "draft_accept_pct": 9.6
+        },
+        "json": {
+          "wall_s": 71.117,
+          "content": "{\n  \"vendor\": \"HARBORVIEW FREIGHT CO.\",\n  \"invoice_number\": \"HV-2026-0842\",\n  \"issue_date\": \"2026-04-18\",\n  \"recipient_name\": \"Hannah Lindqvist\",\n  \"delivery_date\": \"2026-04-23\",\n  \"service_level\": \"express\",\n  \"total_amount\": 328.5,\n  \"currency\": \"USD\",\n  \"payment_status\": \"pending\",\n  \"carrier_tracking_id\": null,\n  \"items\": [\n    {\n      \"description\": \"Cor",
+          "finish_reason": "length",
+          "prompt_n": 480,
+          "prompt_ms": 33545.5,
+          "prompt_tps": 14.31,
+          "predicted_n": 128,
+          "predicted_ms": 37554.0,
+          "decode_tps": 3.38,
+          "draft_n": 140,
+          "draft_n_accepted": 111,
+          "draft_accept_pct": 79.29
+        }
+      },
+      "log_stats": {
+        "log_draft_raw": "0.79286"
+      },
+      "speedup_vs_base_cpu": 0.48,
+      "speedup_vs_base_gpu": null,
+      "exact_match_base_cpu": {
+        "prose": true,
+        "json": true
+      }
+    },
+    {
+      "id": "dspark_q8_dg",
+      "family": "dspark",
+      "drafter": "LFM3-1.7B-DSpark-Q8_0.gguf",
+      "spec_type": "draft-dspark",
+      "n_max": 9,
+      "ngl": 0,
+      "ngld": 99,
+      "backend": "draft-gpu",
+      "status": "skipped",
+      "error": "GPU/Vulkan disabled or unavailable",
+      "prompts": {}
+    },
+    {
+      "id": "dspark_q8_gpu",
+      "family": "dspark",
+      "drafter": "LFM3-1.7B-DSpark-Q8_0.gguf",
+      "spec_type": "draft-dspark",
+      "n_max": 9,
+      "ngl": 99,
+      "ngld": 99,
+      "backend": "gpu",
+      "status": "skipped",
+      "error": "GPU/Vulkan disabled or unavailable",
+      "prompts": {}
+    }
+  ]
+}
