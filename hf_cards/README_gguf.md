@@ -54,6 +54,33 @@ Benchmarked with `llama.cpp` (`build b1b70d90 / 12359`) on an **Apple M2 Pro (16
 
 > **Recommended for 4 GB Arduino UNO Q**: `LFM3-1.7B-extraction-Q4_K_M.gguf` (~1.55 GB RSS at `ctx=4096`, ~2.4 GB left for Debian OS and application code, with zero observed accuracy drop on the 20-sample `test_unseen` set).
 
+## RX 9070 Full-Dataset Evaluation & Speculative Decoding
+
+Benchmarked on **AMD Radeon RX 9070** (`gfx1201`, 16 GB VRAM, ROCm, `llama.cpp 1.2.0-dev`) against [`LiquidAI/structured-extraction`](https://huggingface.co/datasets/LiquidAI/structured-extraction).
+
+### Full Dataset (`test` n=500 / `test_unseen` n=300)
+
+| Model / Config | Schema OK (`test` / `unseen`) | Field Acc (`test` / `unseen`) | Exact Match (`test` / `unseen`) | Decode t/s | Med Lat (`test` / `unseen`) |
+| :--- | :---: | :---: | :---: | :---: | :---: |
+| **`LFM3-1.7B-extraction` `Q8_0`** | `99.6%` / `99.7%` | **`97.23%`** / `96.49%` | **`80.8%`** / `76.0%` | `180` | `804` / `814 ms` |
+| **`LFM3-1.7B-extraction` `F16`** | `99.6%` / `99.7%` | `97.19%` / `96.52%` | **`80.8%`** / **`76.3%`** | `120` | `1160` / `1171 ms` |
+| **`LFM3-1.7B-extraction` `Q4_K_M+schema`** | **`100.0%`** / **`100.0%`** | `96.52%` / `95.95%` | `78.6%` / `73.0%` | `209` | `723` / `728 ms` |
+| `LFM2.5-350M` `Q4_K_M+schema` | `100.0%` / `100.0%` | `61.39%` / `60.85%` | `4.0%` / `4.0%` | `445` | `361` / `366 ms` |
+| `LFM2-350M-Extract` `Q4_K_M+schema` | `99.8%` / `98.7%` | `62.58%` / `59.24%` | `3.4%` / `2.3%` | `401–407` | `407` / `410 ms` |
+
+### Speculative Decoding (`DFlash2` vs `DSpark`, `n=100` subset)
+
+| Config | Field Acc | Decode t/s (avg) | Speedup | Parity | Med Lat |
+| :--- | :---: | :---: | :---: | :---: | :---: |
+| **`Q4_K_M` + `DFlash2 Q8` (`+schema`)** | **`96.58%`** | **`643.5`** | **2.81×** | `99.0%` | **`303.0 ms`** |
+| **`Q4_K_M` + `DFlash2 Q8`** | **`96.58%`** | **`644.9`** | **2.80×** | `99.0%` | **`303.3 ms`** |
+| **`F16` + `DFlash2 Q8`** | **`97.11%`** | `534.4` | **4.28×** | **`100.0%`** | `335.5 ms` |
+| `Q4_K_M` (no spec) | `96.38%` | `230.0` | `1.00×` | — | `649.1 ms` |
+| Regular `LFM3-1.7B` `base_q4` + `DFlash2 Q8` | `40.45%` | `575.3` | `2.39×` | `56.0%` | `825.3 ms` |
+| Regular `LFM3-1.7B` `base_q4` (no spec) | `38.56%` | `240.2` | `1.00×` | — | `1957.2 ms` |
+
+> Fine-tuned `Q4_K_M` + `DFlash2 Q8` outperforms the best 350M model (`LFM2.5-350M Q4_K_M+schema`) on both accuracy (**`+35 pts` field acc**, `96.6%` vs `61.4%`) and speed (**`1.45×` faster decode**, `303 ms` vs `361 ms` median latency). On dense non-Latin prompts (e.g. Hindi payslips), use `--ctx-size 8192` with 350M tokenizers (`prompt_n` up to `4,415`).
+
 ## Edge Deployment Notes: 4 GB Arduino UNO Q (QRB2210)
 
 Reference measurements below were gathered on a 4 GB Arduino UNO Q (4× Kryo-V2 CPU, Debian ARM64, `llama.cpp 1.2.0-dev` / `b13638`, `ctx=2048`, `threads=4`, greedy `temp=0`, `--reasoning off`) using base **`LiquidAI/LFM3-1.7B-QAD-Q4_0.gguf`** (not yet re-measured on the fine-tuned `Q4_K_M` file):

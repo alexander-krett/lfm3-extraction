@@ -61,3 +61,11 @@ The comparison job checks exact split membership, uniqueness and transport statu
 - `Q4_K_M` (`1.02 GiB`) achieved **100.0% valid JSON** and **100.0% field accuracy** on 20 unseen document types while using ~1.55–1.58 GB RSS at `ctx=4096`.
 - Always disable reasoning (`--reasoning off --no-reasoning-preserve` in `llama-server`), because `chat_template.jinja` defaults `enable_thinking` to `true` while training used `enable_thinking=False`.
 - Pass `response_format: {"type": "json_schema", ...}` at inference to guarantee valid schema-compliant JSON.
+
+## Benchmarks
+
+- **AMD Radeon RX 9070 (`DFlash2` vs `DSpark` & `350M` full-dataset eval):** [`bench_rx9070/README.md`](bench_rx9070/README.md)
+  - Fine-tuned `LFM3-1.7B v1` (`Q4_K_M`) + `DFlash2 Q8` hits **644.9 t/s** (**2.80×**), `303 ms` median latency, and **96.58%** field accuracy (`n=100` subset).
+  - Fine-tuned `LFM3-1.7B v1` (`F16`) + `DFlash2 Q8` hits **534.4 t/s** (**4.28×**), **100.0%** parity, and **97.11%** field accuracy.
+  - Beats the best 350M baseline (`LFM2.5-350M Q4_K_M+schema`: `61.39%` / `60.85%` field acc, `445 t/s`, `361 ms`) on both accuracy (**`+35 pts`**) and speed (**`1.45×`** decode).
+- **4 GB Arduino UNO Q (QRB2210 CPU, Vulkan/OpenCL/Hexagon & speculative decoding):** [`bench_uno_q/README.md`](bench_uno_q/README.md)

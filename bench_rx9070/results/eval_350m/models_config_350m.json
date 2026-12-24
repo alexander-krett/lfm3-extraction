@@ -1,0 +1,66 @@
+[
+  {
+    "config_id": "lfm25_350m_q4__shared10",
+    "repo_id": "LiquidAI/LFM2.5-350M-GGUF",
+    "revision": "657e078c94084481950a2d555a941481f715536b",
+    "model_path": "/scratch/hf-cache/350m_gguf/lfm25_350m/LFM2.5-350M-Q4_K_M.gguf",
+    "prompt_variant": "shared10",
+    "constrained": false
+  },
+  {
+    "config_id": "lfm25_350m_q4__shared10+schema",
+    "repo_id": "LiquidAI/LFM2.5-350M-GGUF",
+    "revision": "657e078c94084481950a2d555a941481f715536b",
+    "model_path": "/scratch/hf-cache/350m_gguf/lfm25_350m/LFM2.5-350M-Q4_K_M.gguf",
+    "prompt_variant": "shared10",
+    "constrained": true
+  },
+  {
+    "config_id": "lfm25_350m_hi__shared10",
+    "repo_id": "LiquidAI/LFM2.5-350M-GGUF",
+    "revision": "657e078c94084481950a2d555a941481f715536b",
+    "model_path": "/scratch/hf-cache/350m_gguf/lfm25_350m/LFM2.5-350M-Q8_0.gguf",
+    "prompt_variant": "shared10",
+    "constrained": false
+  },
+  {
+    "config_id": "lfm2_extract_350m_q4__shared10",
+    "repo_id": "LiquidAI/LFM2-350M-Extract-GGUF",
+    "revision": "b8f758b9ff37b0cad9bedfc5223cb71e31aebe9c",
+    "model_path": "/scratch/hf-cache/350m_gguf/lfm2_350m_extract/LFM2-350M-Extract-Q4_K_M.gguf",
+    "prompt_variant": "shared10",
+    "constrained": false
+  },
+  {
+    "config_id": "lfm2_extract_350m_q4__shared10+schema",
+    "repo_id": "LiquidAI/LFM2-350M-Extract-GGUF",
+    "revision": "b8f758b9ff37b0cad9bedfc5223cb71e31aebe9c",
+    "model_path": "/scratch/hf-cache/350m_gguf/lfm2_350m_extract/LFM2-350M-Extract-Q4_K_M.gguf",
+    "prompt_variant": "shared10",
+    "constrained": true
+  },
+  {
+    "config_id": "lfm2_extract_350m_hi__shared10",
+    "repo_id": "LiquidAI/LFM2-350M-Extract-GGUF",
+    "revision": "b8f758b9ff37b0cad9bedfc5223cb71e31aebe9c",
+    "model_path": "/scratch/hf-cache/350m_gguf/lfm2_350m_extract/LFM2-350M-Extract-Q8_0.gguf",
+    "prompt_variant": "shared10",
+    "constrained": false
+  },
+  {
+    "config_id": "lfm2_extract_350m_q4__native",
+    "repo_id": "LiquidAI/LFM2-350M-Extract-GGUF",
+    "revision": "b8f758b9ff37b0cad9bedfc5223cb71e31aebe9c",
+    "model_path": "/scratch/hf-cache/350m_gguf/lfm2_350m_extract/LFM2-350M-Extract-Q4_K_M.gguf",
+    "prompt_variant": "native_extract",
+    "constrained": false
+  },
+  {
+    "config_id": "lfm2_extract_350m_q4__native+schema",
+    "repo_id": "LiquidAI/LFM2-350M-Extract-GGUF",
+    "revision": "b8f758b9ff37b0cad9bedfc5223cb71e31aebe9c",
+    "model_path": "/scratch/hf-cache/350m_gguf/lfm2_350m_extract/LFM2-350M-Extract-Q4_K_M.gguf",
+    "prompt_variant": "native_extract",
+    "constrained": true
+  }
+]

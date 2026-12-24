@@ -15,3 +15,8 @@ __pycache__/
 
 # macOS
 .DS_Store
+
+# Raw RX 9070 benchmark logs and predictions (compact summaries stay committed)
+bench_rx9070/smoke/
+bench_rx9070/results/predictions/
+bench_rx9070/results/raw/
