@@ -39,6 +39,7 @@ language:
 Supervised fine-tune (LoRA merged into FP16 weights) of [`LiquidAI/LFM3-1.7B`](https://huggingface.co/LiquidAI/LFM3-1.7B) on [`LiquidAI/structured-extraction`](https://huggingface.co/datasets/LiquidAI/structured-extraction) for schema-guided document-to-JSON extraction in non-reasoning mode (`enable_thinking=False`).
 
 - **GGUF Quantizations** (for `llama.cpp`, Apple Silicon Metal, and edge Linux devices such as 4 GB Arduino UNO Q): [`akrett/LFM3-1.7B-extraction-GGUF`](https://huggingface.co/akrett/LFM3-1.7B-extraction-GGUF)
+  - See the GGUF model card for Arduino UNO Q (QRB2210) CPU, Vulkan/OpenCL/Hexagon, and speculative-decoding reference notes.
 - **Version `v1.0`**: 1-epoch baseline SFT run. Future longer-epoch runs will update `main` and add subsequent release tags (`v2.0`, etc.).
 
 ## Training Configuration (`v1.0`)

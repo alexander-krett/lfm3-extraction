@@ -54,6 +54,20 @@ Benchmarked with `llama.cpp` (`build b1b70d90 / 12359`) on an **Apple M2 Pro (16
 
 > **Recommended for 4 GB Arduino UNO Q**: `LFM3-1.7B-extraction-Q4_K_M.gguf` (~1.55 GB RSS at `ctx=4096`, ~2.4 GB left for Debian OS and application code, with zero observed accuracy drop on the 20-sample `test_unseen` set).
 
+## Edge Deployment Notes: 4 GB Arduino UNO Q (QRB2210)
+
+Reference measurements below were gathered on a 4 GB Arduino UNO Q (4× Kryo-V2 CPU, Debian ARM64, `llama.cpp 1.2.0-dev` / `b13638`, `ctx=2048`, `threads=4`, greedy `temp=0`, `--reasoning off`) using base **`LiquidAI/LFM3-1.7B-QAD-Q4_0.gguf`** (not yet re-measured on the fine-tuned `Q4_K_M` file):
+
+- **Recommended mode:** **CPU-only (`-ngl 0 -t 4`)** — **4.0–4.8 t/s decode**, **14.0–14.5 t/s prompt eval**, **~1.97 GiB** peak RSS (`ctx=2048`). Keep `--cache-prompt` enabled (default) to reuse the shared system prompt KV prefix across repeated extractions.
+- **GPU / NPU backends on Debian are not usable in `llama.cpp` `b13638`:**
+  - **Vulkan (`Turnip Adreno 702`, Mesa 26.1.6):** full (`-ngl 99`) and draft-only (`-ngld 99`) offload dropped prefill to `0.26–0.74 t/s` and crashed with `ggml_vulkan: device lost on Vulkan0`.
+  - **OpenCL (`RUSTICL_ENABLE=freedreno`, `FD702`):** dropped by `ggml_opencl` as `unsupported GPU 'FD702'`.
+  - **Hexagon (`HTP`):** no `libcdsprpc.so` / CDSP on QRB2210.
+- **Speculative decoding slows down LFM3-1.7B on Kryo-V2 CPU** (all configs matched `base_cpu` identically):
+  - **Neural drafters (`DFlash2` / `DSpark`, `Q4_0` & `Q8_0`):** **0.45×–0.48×** avg vs `base_cpu` (**0.70–0.92 t/s** prose, **3.31–3.54 t/s** synthetic JSON even at 75–84% draft acceptance) and raised peak RSS to **2.4–2.6 GiB**.
+  - **Zero-cost n-gram (`ngram-simple`, `ngram-map-k`, `ngram-cache`):** **0.68×–0.82×** avg vs `base_cpu` on real `LiquidAI/structured-extraction` `test_unseen` prompts (best: `ngram-map-k` `m=8` at `3.32` vs `3.83 t/s` on `sub_2`; `ngram-simple` `m=4` matched/edged prose at `4.62` vs `4.53 t/s`). Small-batch verification (`k=4–8`) on Kryo-V2 cost `~176–218 ms` per rejected draft token — nearly equal to normal decode (`220–261 ms/tok`).
+- For faster UNO Q latency, consider smaller/specialized models (e.g., `Qwen3.5-0.8B-Q4_0` at ~8.5 t/s on the same board, or `LFM2-350M-Extract-GGUF` / `LFM2.5-350M-QAD-Q4_0`).
+
 ## Usage (`llama.cpp`)
 
 > [!IMPORTANT]
