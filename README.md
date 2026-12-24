@@ -11,6 +11,8 @@ Fine-tuning, GGUF conversion, quantization, and edge-deployment verification for
 
 The ROCm pipeline stages code under a unique project directory and records job IDs and dependencies in `pipeline.json`. Each job writes to `/srv/slurm/outputs/<job_id>/`. Check progress with `squeue -u "$USER"` and count the synced JSONL records. The wrapper copies the complete Slurm log at exit.
 
+Jobs that fetch upstream artifacts over SSH (`slurm/04`–`06` when `UPSTREAM_JOB_ID` is set, and `slurm/07`) require `CTRL_TARGET` (e.g. `user@slurm-ctrl`) and `SLURM_SSH_KEY` (path to your SSH private key), with optional `SLURM_KNOWN_HOSTS` (defaults to `${HOME}/.ssh/known_hosts`).
+
 The production sequence runs the v1 baseline, training, conversion, quantization, v2 evaluation and paired comparison. To **launch a new recovery run** with staged HF predictions and a passing preflight configuration, use the dataset names on the controller.
 
 ```bash
@@ -69,3 +71,8 @@ The comparison job checks exact split membership, uniqueness and transport statu
   - Fine-tuned `LFM3-1.7B v1` (`F16`) + `DFlash2 Q8` hits **534.4 t/s** (**4.28×**), **100.0%** parity, and **97.11%** field accuracy.
   - Beats the best 350M baseline (`LFM2.5-350M Q4_K_M+schema`: `61.39%` / `60.85%` field acc, `445 t/s`, `361 ms`) on both accuracy (**`+35 pts`**) and speed (**`1.45×`** decode).
 - **4 GB Arduino UNO Q (QRB2210 CPU, Vulkan/OpenCL/Hexagon & speculative decoding):** [`bench_uno_q/README.md`](bench_uno_q/README.md)
+
+## License
+
+- **Repository code**: Licensed under the **Apache License 2.0** — see [`LICENSE`](LICENSE).
+- **Model weights**: This repository contains code and benchmark summaries only; no model weights are stored here. The base model ([`LiquidAI/LFM3-1.7B`](https://huggingface.co/LiquidAI/LFM3-1.7B)) and the derived fine-tuned checkpoints on Hugging Face are governed by the [**LFM Open License v1.0**](https://huggingface.co/LiquidAI/LFM3-1.7B/blob/main/LICENSE) (free for research, education, and non-profit use, and commercial use under $10M annual revenue).
